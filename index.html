@@ -779,7 +779,11 @@ main .cert.cert-cartoon p{font-size:11pt}
 .mmc-linkgrid .option.correct:disabled{opacity:1}
 .mmc-linksvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .mmc-linksvg path{fill:none;stroke:var(--ink);stroke-width:2.1;stroke-dasharray:4 4;stroke-linecap:round;opacity:.85}
-.mmc-dragcard{touch-action:none;cursor:grab;user-select:none}
+.mmc-dragcard{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:.15rem;touch-action:pan-y pinch-zoom}
+.mmc-draglabel{min-width:0;overflow-wrap:anywhere}
+.mmc-grip{display:grid;place-items:center;width:44px;min-height:44px;border-radius:.55rem;background:rgba(255,255,255,.11);touch-action:none;cursor:grab;user-select:none;-webkit-touch-callout:none}
+.mmc-grip:active{cursor:grabbing}
+.mmc-grip svg{width:18px;height:24px;fill:currentColor;pointer-events:none}
 .mmc-sortbins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.75rem),1fr));gap:.55rem;margin-top:.85rem}
 .mmc-sortbin{min-width:0;display:grid;align-content:start;gap:.3rem;border:1px dashed var(--line);border-radius:.75rem;padding:.45rem}
 .mmc-sortbin .option{width:100%;border-style:dashed}
@@ -816,6 +820,11 @@ const key='mmc-ui-language';
 let en=false;
 try{en=localStorage.getItem(key)==='en'}catch{}
 const dictionary=new Map(Object.entries({
+"Seret tombol bertitik ke kotak Betul atau Salah. Atau tekan kad, kemudian tekan kotak.":"Drag the dotted handle to the True or False box. Or tap the card, then the box.",
+"Seret tombol bertitik pada kad kiri ke pasangannya di kanan. Atau tekan kedua-dua kad.":"Drag the dotted handle on the left card to its match on the right. Or tap both cards.",
+"Tekan kad kiri dan pasangannya di kanan, atau seret tombol bertitik.":"Tap the left card and its match on the right, or drag the dotted handle.",
+"Seret tombol bertitik ke kotak yang betul. Atau tekan kad, kemudian tekan kotak.":"Drag the dotted handle to the right box. Or tap the card, then the box.",
+
 "Lihat isi kad. Kad akan ditutup sebentar lagi.":"Look at the cards. They will turn over shortly.",
  '← Tetapan':'← Settings','Menu utama':'Main menu','Utama':'Home','Navigasi utama':'Main navigation','Langkau ke kandungan':'Skip to content','Pengembaraan':'Adventure','Panduan':'Guide','Kredit':'Credits','Tetapan':'Settings',
  "Seret ke kumpulan":"Drag into groups","Pilih berbilang jawapan":"Choose multiple answers","Pilih 2 jawapan. Pilihan lengkap disemak secara automatik.":"Choose 2 answers. A complete selection is checked automatically.","Pilih 3 jawapan. Pilihan lengkap disemak secara automatik.":"Choose 3 answers. A complete selection is checked automatically.","Tekan kad kiri dan padanannya di kanan. Boleh juga seret kad kiri.":"Tap a card on the left, then its match on the right. You can also drag the left card.","Seret kad ke kotak yang betul, atau tekan kad kemudian tekan kotak.":"Drag a card to the correct box, or tap a card and then tap the box.","Kosongkan pilihan":"Clear selection","Pilih kad dahulu.":"Pick a card first.","Kad itu belum masuk kumpulan yang betul. Cuba lagi.":"That is not the right group yet. Try again.","Betul! Asingkan kad seterusnya.":"Right! Sort the next card.","Nyahpilih satu jawapan untuk menukar pilihan.":"Deselect one answer to change your choice.","Ada pilihan yang belum tepat. Cuba semak dan pilih semula.":"Some choices are not quite right. Check and try again.",
@@ -1717,7 +1726,7 @@ function dateHuman(v){
 function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 let tutorialLeft=false,tutorialDone=false;
 function tutorialView(){
- return '<div class="grid two"><button type="button" class="chip '+(tutorialLeft?'selected':'')+'" draggable="true" style="touch-action:none" data-act="tLeft" data-left="0" aria-pressed="'+tutorialLeft+'">🤝 Memberi salam</button><button type="button" class="chip '+(tutorialDone?'correct':'')+'" data-act="tRight" data-drop="0">👋 Ucapan sapaan</button></div><div class="feedback" aria-live="polite"><p>'+(tutorialDone?'Bagus! Kamu sudah mencuba padanan.':tutorialLeft?'Sekarang, pilih kad di sebelah kanan.':'Pilih kad sebelah kiri dahulu.')+'</p></div><div class="actions">'+cmd(tutorialDone?'Ke peta pengembaraan':'Langkau latihan','tutorialDone','gold')+'</div>';
+ return '<div class="grid two"><button type="button" class="chip mmc-dragcard '+(tutorialLeft?'selected':'')+'" data-act="tLeft" aria-pressed="'+tutorialLeft+'"><span class="mmc-draglabel">🤝 Memberi salam</span>'+dragGrip(0)+'</button><button type="button" class="chip '+(tutorialDone?'correct':'')+'" data-act="tRight" data-drop="0">👋 Ucapan sapaan</button></div><div class="feedback" aria-live="polite"><p>'+(tutorialDone?'Bagus! Kamu sudah mencuba padanan.':tutorialLeft?'Sekarang, pilih kad di sebelah kanan.':'Pilih kad sebelah kiri dahulu.')+'</p></div><div class="actions">'+cmd(tutorialDone?'Ke peta pengembaraan':'Langkau latihan','tutorialDone','gold')+'</div>';
 }
 function shuf(a){
  a=Array.from(a);for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a
@@ -1760,11 +1769,11 @@ function prep(){
 const TYPE={build:'Bina jawapan',eliminate:'Singkir pilihan tidak tepat',sort:'Seret ke kumpulan',multi:'Pilih berbilang jawapan',choice:'Pilihan jawapan',tf:'Betul atau salah',order:'Susun urutan',match:'Padanan',drag:'Seret atau tekan kad',picture:'Padanan gambar',hidden:'Cari objek',memory:'Permainan memori',action:'Pilih tindakan',fill:'Lengkapkan perkataan',riddle:'Teka-teki',path:'Pilih laluan',sim:'Situasi harian'};
 function promptHint(c){
  if(c.hint)return c.hint.replace('Apabila semua kad sudah disusun, tekan “Semak urutan”.','Urutan disemak secara automatik apabila semua kad disusun.');
- if(c.answerCheckDrag)return 'Seret kad pernyataan ke kotak Betul atau Salah. Boleh juga tekan kad, kemudian kotak.';
+ if(c.answerCheckDrag)return 'Seret tombol bertitik ke kotak Betul atau Salah. Atau tekan kad, kemudian tekan kotak.';
  if(c.type==='build')return c.buildJoin?'Tekan cebisan untuk bina jawapan mengikut turutan.':'Tekan cebisan huruf untuk membina jawapan.';
  if(c.type==='eliminate')return 'Tekan semua pilihan yang tidak menjawab soalan. Tinggalkan satu jawapan yang tepat.';
  if(c.type==='multi')return c.answers.length===3?'Pilih 3 jawapan. Pilihan lengkap disemak secara automatik.':'Pilih 2 jawapan. Pilihan lengkap disemak secara automatik.';
- return ({drag:'Seret kad kiri ke pasangannya di kanan. Boleh juga tekan kad kiri, lepas tu tekan pasangannya.',match:'Tekan kad kiri dan padanannya di kanan. Boleh juga seret kad kiri.',sort:'Seret kad ke kotak yang betul, atau tekan kad kemudian tekan kotak.',order:'Tekan kad mengikut turutan. Urutan disemak secara automatik apabila semua kad disusun.',memory:'Buka dua kad. Cuba cari yang sepadan.',hidden:'Cari benda dalam soalan. Tekan bila dah jumpa.',path:'Pilih jalan atau tindakan yang sesuai.',sim:'Bayangkan perkara ini berlaku pada kamu.'})[c.type]||'Pilih satu jawapan.';
+ return ({drag:'Seret tombol bertitik pada kad kiri ke pasangannya di kanan. Atau tekan kedua-dua kad.',match:'Tekan kad kiri dan pasangannya di kanan, atau seret tombol bertitik.',sort:'Seret tombol bertitik ke kotak yang betul. Atau tekan kad, kemudian tekan kotak.',order:'Tekan kad mengikut turutan. Urutan disemak secara automatik apabila semua kad disusun.',memory:'Buka dua kad. Cuba cari yang sepadan.',hidden:'Cari benda dalam soalan. Tekan bila dah jumpa.',path:'Pilih jalan atau tindakan yang sesuai.',sim:'Bayangkan perkara ini berlaku pada kamu.'})[c.type]||'Pilih satu jawapan.';
 }
 function renderGame(){
  const m=mission(),c=current();
@@ -1824,7 +1833,10 @@ function startMemoryPreview(c){
  }else{show()}
 }
 
-function opt(i,label,act,cls='',extra=''){return '<button class="option '+cls+'" type="button" data-act="'+act+'" data-i="'+i+'" '+extra+'>'+esc(label)+'</button>'}
+function dragGrip(i){
+ return '<span class="mmc-grip" aria-hidden="true" draggable="true" data-left="'+i+'"><svg viewBox="0 0 18 24" focusable="false"><circle cx="6" cy="5" r="1.7"/><circle cx="12" cy="5" r="1.7"/><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="6" cy="19" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg></span>';
+}
+function opt(i,label,act,cls='',extra='',grip=null){return '<button class="option '+cls+'" type="button" data-act="'+act+'" data-i="'+i+'" '+extra+'>'+(grip===null?esc(label):'<span class="mmc-draglabel">'+esc(label)+'</span>'+dragGrip(grip))+'</button>'}
 
 function queueLinks(){
  if(!main.querySelector('.mmc-linkgrid'))return;
@@ -1872,12 +1884,12 @@ function challengeView(){
  }else if(c.type==='match'||c.type==='drag'){
    const col=side=>'<div class="paircol" aria-label="'+(side?'Kad kanan':'Kad kiri')+'">'+(side?run.right:run.left).map(i=>{
     const done=run.matched.includes(i);
-    return opt(i,c.pairs[i][side],side?'right':'left',(done?'correct':run.selected===i&&!side?'selected':'')+(!done&&!side?' mmc-dragcard':''),(done?'disabled ':'')+(side?'data-drop="'+i+'"':'aria-pressed="'+(run.selected===i)+'"'+(!done?' draggable="true" data-left="'+i+'"':'')));
+    return opt(i,c.pairs[i][side],side?'right':'left',(done?'correct':run.selected===i&&!side?'selected':'')+(!done&&!side?' mmc-dragcard':''),(done?'disabled ':'')+(side?'data-drop="'+i+'"':'aria-pressed="'+(run.selected===i)+'"'),!done&&!side?i:null);
    }).join('')+'</div>';
    body='<div class="mmc-linkgrid"><svg class="mmc-linksvg" aria-hidden="true" focusable="false"></svg>'+col(0)+col(1)+'</div>';
  }else if(c.type==='sort'){
    const open=run.choice.filter(i=>!run.sorted.includes(i));
-   const items=open.map(i=>opt(i,c.sortCards[i][0],'sortPick',(i===run.selected?'selected':'')+' mmc-dragcard','aria-pressed="'+(i===run.selected)+'" draggable="true" data-left="'+i+'"')).join('');
+   const items=open.map(i=>opt(i,c.sortCards[i][0],'sortPick',(i===run.selected?'selected':'')+' mmc-dragcard','aria-pressed="'+(i===run.selected)+'"',i)).join('');
    const bins=c.bins.map((label,i)=>{
     const assigned=run.sorted.filter(j=>c.sortCards[j][1]===i);
     return '<div class="mmc-sortbin">'+opt(i,label,'sortPut','',(run.solved?'disabled ':'')+'data-drop="'+i+'"')+(assigned.length?'<ul>'+assigned.map(j=>'<li>'+esc(c.sortCards[j][0])+'</li>').join('')+'</ul>':'')+'</div>';
@@ -2042,10 +2054,24 @@ document.addEventListener('dragstart',e=>{const n=e.target.closest('[data-left]'
 document.addEventListener('dragover',e=>{if(dragLeft!==null&&e.target.closest('[data-drop]'))e.preventDefault()});
 document.addEventListener('drop',e=>{const n=e.target.closest('[data-drop]');if(dragLeft===null||!n)return;e.preventDefault();adopt(dragLeft,Number(n.dataset.drop));dragLeft=null});
 document.addEventListener('dragend',()=>{dragLeft=null});
-document.addEventListener('pointerdown',e=>{const n=e.target.closest('[data-left]');if(e.pointerType==='touch'&&n)touch={id:e.pointerId,x:e.clientX,y:e.clientY,left:Number(n.dataset.left)}});
-document.addEventListener('pointerup',e=>{if(touch?.id!==e.pointerId)return;const last=touch;touch=null;const n=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-drop]');if(n&&Math.hypot(e.clientX-last.x,e.clientY-last.y)>12){e.preventDefault();suppressTap=performance.now()+280;adopt(last.left,Number(n.dataset.drop))}});
-document.addEventListener('pointercancel',()=>{touch=null});
-document.addEventListener('click',e=>{if(suppressTap&&performance.now()<suppressTap&&e.target.closest?.('[data-left],[data-drop]')){e.preventDefault();e.stopImmediatePropagation()}},{capture:true});
+document.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ suppressTap=0;
+ const n=e.target.closest('.mmc-grip[data-left]');
+ if((e.pointerType==='touch'||e.pointerType==='pen')&&n)
+   touch={id:e.pointerId,x:e.clientX,y:e.clientY,left:Number(n.dataset.left),screen,seq:run?.seq};
+},{passive:true});
+document.addEventListener('pointerup',e=>{
+ if(touch?.id!==e.pointerId)return;
+ const last=touch;touch=null;
+ if(Math.hypot(e.clientX-last.x,e.clientY-last.y)<=12)return;
+ e.preventDefault();suppressTap=performance.now()+280;
+ const n=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-drop]:not(:disabled)');
+ if(n&&last.screen===screen&&last.seq===run?.seq)adopt(last.left,Number(n.dataset.drop));
+});
+document.addEventListener('pointercancel',e=>{if(touch?.id===e.pointerId)touch=null},{passive:true});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.mmc-grip'))e.preventDefault()});
+document.addEventListener('click',e=>{if(e.detail&&suppressTap&&performance.now()<suppressTap&&e.target.closest?.('.mmc-dragcard,[data-drop]')){e.preventDefault();e.stopImmediatePropagation()}},{capture:true});
 const profileClickCues=new WeakSet();
 function playProfileTap(){
  if(!acceptsAudio())return false;
