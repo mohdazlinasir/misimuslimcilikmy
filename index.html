@@ -818,12 +818,12 @@ main .cert.cert-cartoon p{font-size:11pt}
 .preview-modes .preview-activity-heading{font:800 1rem/1.35 Manrope,system-ui,sans-serif;margin:.9rem 0 .45rem;color:inherit}
 </style>
 <style id="mmc-rimless-avatar">
-/* Keep the original portrait; hide the painted outer rim in these two views. */
-:is(.choice-card,.profile-tile) > img.rimless-avatar{
+/* Keep the original portrait; hide the painted outer rim in these views. */
+:is(.choice-card,.profile-tile,.map-player) > img.rimless-avatar{
  aspect-ratio:1;object-fit:contain;
  clip-path:circle(42.5% at 49.2% 49.9%);
 }
-:is(.choice-card,.profile-tile) > img.rimless-avatar[alt="Maryam"]{
+:is(.choice-card,.profile-tile,.map-player) > img.rimless-avatar[alt="Maryam"]{
  clip-path:circle(40.8% at 49.2% 50.5%);
 }
 .profile-tile > img.rimless-avatar{height:3rem;margin-block:.225rem}
@@ -1809,7 +1809,7 @@ function render(){
  case 'map':
  html(top('Peta pengembaraan','Terokai enam dunia','Selesaikan lima misi dalam satu dunia untuk membuka dunia seterusnya.')+
  (state.lastMission&&state.sessions[state.lastMission]?'<section class="panel resume-panel"><div><span class="kicker">TERUSKAN PERJALANAN</span><b>'+esc(M[state.lastMission-1].title)+'</b> · '+state.sessions[state.lastMission].q+' / '+QUESTIONS+' soalan dijawab</div>'+cmd(state.sessions[state.lastMission].q===QUESTIONS?'Lihat keputusan':'Sambung misi →','start','gold','data-i="'+state.lastMission+'"')+'</section>':'')+
- (state.intro?'<section class="panel"><div class="eyeline">'+profileAvatar(state.hero)+'<div><b>'+esc(state.name)+'</b><div>'+count()+' / 30 misi selesai · '+starSum()+' / 90 bintang</div></div></div><progress class="track" value="'+count()+'" max="30" aria-label="Kemajuan keseluruhan"></progress><div class="actions">'+btn('Profil pemain','profiles','plain small')+'</div></section>':'')+
+ (state.intro?'<section class="panel"><div class="eyeline map-player">'+profileAvatar(state.hero,'rimless-avatar')+'<div><b>'+esc(state.name)+'</b><div>'+count()+' / 30 misi selesai · '+starSum()+' / 90 bintang</div></div></div><progress class="track" value="'+count()+'" max="30" aria-label="Kemajuan keseluruhan"></progress><div class="actions">'+btn('Profil pemain','profiles','plain small')+'</div></section>':'')+
  '<div class="grid world-grid">'+W.map((w,i)=>worldButton(w,i,false)).join('')+'</div>');
  break;
  case 'world': {
