@@ -817,6 +817,17 @@ main .cert.cert-cartoon p{font-size:11pt}
 <style id="mmc-preview-activity-heading">
 .preview-modes .preview-activity-heading{font:800 1rem/1.35 Manrope,system-ui,sans-serif;margin:.9rem 0 .45rem;color:inherit}
 </style>
+<style id="mmc-rimless-avatar">
+/* Keep the original portrait; hide the painted outer rim in these two views. */
+:is(.choice-card,.profile-tile) > img.rimless-avatar{
+ aspect-ratio:1;object-fit:contain;
+ clip-path:circle(42.5% at 49.2% 49.9%);
+}
+:is(.choice-card,.profile-tile) > img.rimless-avatar[alt="Maryam"]{
+ clip-path:circle(40.8% at 49.2% 50.5%);
+}
+.profile-tile > img.rimless-avatar{height:3rem;margin-block:.225rem}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Langkau ke kandungan</a>
@@ -1272,8 +1283,10 @@ function activateProfile(i){
  if(!Number.isInteger(i)||i<0||!profiles[i])return;
  quiet();activeProfile=i;state=profiles[i]||blank();newProfileSlot=null;
  run=null;pendingMission=0;selectedMission=1;world=0;tutorialDone=false;tutorialLeft=false;
+ // Resuming a saved profile keeps its avatar and skips first-time setup.
+ if(state.name)state.intro=true;
  save();updateMixer();
- if(!showPendingResult())go(state.intro?'map':state.name?'character':'profile');
+ if(!showPendingResult())go(state.intro?'map':'profile');
 }
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const asset=x=>A[x]||x;
@@ -1634,7 +1647,7 @@ function render(){
  }
  case 'profiles':{
  const cards=profiles.map((person,i)=>person?
-  '<div class="eyeline profile-tile">'+profileAvatar(person.hero)+'<div><b id="local-profile-name-'+i+'">'+esc(person.name)+'</b><p class="muted">'+Object.keys(person.done).length+' / 30 misi selesai</p></div>'+
+  '<div class="eyeline profile-tile">'+profileAvatar(person.hero,'rimless-avatar')+'<div><b id="local-profile-name-'+i+'">'+esc(person.name)+'</b><p class="muted">'+Object.keys(person.done).length+' / 30 misi selesai</p></div>'+
   (i===activeProfile?'<span class="pill">Profil aktif</span>':'')+
   cmd('Guna profil ini','useProfile','soft','data-i="'+i+'" aria-describedby="local-profile-name-'+i+'"')+
   cmd('Padam profil','deleteProfile','danger','data-i="'+i+'" aria-describedby="local-profile-name-'+i+'"')+'</div>':'').join('');
@@ -1649,7 +1662,7 @@ function render(){
  break;
  case 'character':
  if(!state.name){screen='profile';render();break}
- html('<section class="panel narrow">'+btn('← Nama panggilan','profile','plain small')+top('Teman perjalanan','Pilih watak','Pilihan ini tidak mengubah cabaran atau ganjaran.')+'<div class="grid two">'+['Adam','Maryam'].map((n,i)=>'<button class="card choice-card'+(state.hero===n?' selected':'')+'" type="button" data-act="hero" data-i="'+i+'" aria-pressed="'+(state.hero===n)+'">'+profileAvatar(n,'avatar')+'<span class="body"><strong>'+n+'</strong>'+(i?'Bijak, penyayang dan sabar.':'Berani, jujur dan suka membantu.')+'</span></button>').join('')+'</div><div class="actions">'+btn(state.intro?'Ke peta':'Belajar cara bermain',state.intro?'map':'tutorial','gold')+'</div></section>');
+ html('<section class="panel narrow">'+btn('← Nama panggilan','profile','plain small')+top('Teman perjalanan','Pilih watak','Pilihan ini tidak mengubah cabaran atau ganjaran.')+'<div class="grid two">'+['Adam','Maryam'].map((n,i)=>'<button class="card choice-card'+(state.hero===n?' selected':'')+'" type="button" data-act="hero" data-i="'+i+'" aria-pressed="'+(state.hero===n)+'">'+profileAvatar(n,'avatar rimless-avatar')+'<span class="body"><strong>'+n+'</strong>'+(i?'Bijak, penyayang dan sabar.':'Berani, jujur dan suka membantu.')+'</span></button>').join('')+'</div><div class="actions">'+btn(state.intro?'Ke peta':'Belajar cara bermain',state.intro?'map':'tutorial','gold')+'</div></section>');
  break;
  case 'tutorial': {
  html('<section class="panel narrow">'+top('Latihan · Tiada markah','Cuba padanan ini','Tekan kad kiri. Kemudian, tekan kad yang sepadan di sebelah kanan. Untuk aktiviti susunan, tekan kad satu demi satu mengikut urutan.')+'<div id="tutorial-body">'+tutorialView()+'</div>'+noteEl+'</section>');
