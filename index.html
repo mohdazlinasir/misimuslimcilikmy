@@ -814,6 +814,9 @@ main .cert.cert-cartoon p{font-size:11pt}
   main .cert.cert-cartoon p b { color:#23172c; font-weight:850; }
 }
 </style>
+<style id="mmc-preview-activity-heading">
+.preview-modes .preview-activity-heading{font:800 1rem/1.35 Manrope,system-ui,sans-serif;margin:.9rem 0 .45rem;color:inherit}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Langkau ke kandungan</a>
@@ -1735,7 +1738,7 @@ function renderPreview(){
  html(btn('← Senarai misi','world','plain small back')+
  '<section class="mission-brief family-brief studio-brief deco-'+world+'"><div class="brief-story"><span class="brief-index">MISI '+String(m.id).padStart(2,'0')+' / 30 <span aria-hidden="true">·</span> '+esc(W[world][0])+'</span><h1 tabindex="-1">'+esc(m.title)+'</h1><div class="brief-badges"><span>'+esc(statusText(info))+'</span><span>40 soalan</span><span>4 bahagian</span>'+(q?'<span>'+q+'/40 selesai</span>':'')+(info.done?stars(state.done[m.id]):'')+'</div><div class="story-box"><span aria-hidden="true" class="story-icon">'+tag[0]+'</span><div><b>Kisah misi</b><p>'+esc(STORY[m.id-1])+'</p></div></div><div class="actions">'+action+'</div></div><div class="brief-art family-art premium-detail-frame">'+missionArt(m.id)+'</div></section>'+
  '<div class="preview-columns"><section class="panel preview-plan"><span class="kicker">10 SOALAN SETIAP BAHAGIAN</span><h2>Perjalanan misi</h2><ol class="part-tiles">'+Array.from({length:4},(_,i)=>{const done=q>=(i+1)*CHAPTER, current=!info.locked&&q>=i*CHAPTER&&q<(i+1)*CHAPTER;return '<li class="'+(done?'part-done':current?'part-active':'')+'"'+(current?' aria-current="step"':'')+'><span class="part-number" aria-hidden="true">'+(done?'✓':'0'+(i+1))+'</span><div><b>Bahagian '+(i+1)+'</b><small>Soalan '+(i*CHAPTER+1)+'–'+((i+1)*CHAPTER)+'</small></div></li>'}).join('')+'</ol></section>'+
- '<section class="panel preview-modes"><span class="kicker">UNTUK SEMUA PEMAIN</span><h2>Sebelum bermain</h2><p class="muted">'+esc(m.objective)+'</p><div class="stats">'+variants.map(v=>'<span class="pill">'+esc(v)+'</span>').join('')+'</div><details class="family-note"><summary>Panduan ibu bapa</summary><p>'+esc(FAMILY[world])+'</p></details></section></div>');
+ '<section class="panel preview-modes"><span class="kicker">UNTUK SEMUA PEMAIN</span><h2>Sebelum bermain</h2><p class="muted">'+esc(m.objective)+'</p><h3 class="preview-activity-heading">Cara bermain</h3><div class="stats">'+variants.map(v=>'<span class="pill">'+esc(v)+'</span>').join('')+'</div><details class="family-note"><summary>Panduan ibu bapa</summary><p>'+esc(FAMILY[world])+'</p></details></section></div>');
 }
 function dateHuman(v){
  if(!v)return 'Tidak direkodkan';try{return new Intl.DateTimeFormat(window.MMC_I18N?.locale()||'ms-MY',{dateStyle:'long',timeZone:'UTC'}).format(new Date(v+'T00:00:00Z'))}catch{return v}
