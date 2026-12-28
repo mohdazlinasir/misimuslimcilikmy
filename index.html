@@ -997,7 +997,7 @@ const dictionary=new Map(Object.entries({
 "Lihat isi kad. Kad akan ditutup sebentar lagi.":"Look at the cards. They will turn over shortly.",
  '← Tetapan':'← Settings','Menu utama':'Main menu','Utama':'Home','Navigasi utama':'Main navigation','Langkau ke kandungan':'Skip to content','Pengembaraan':'Adventure','Panduan':'Guide','Kredit':'Credits','Tetapan':'Settings',
  "Seret ke kumpulan":"Drag into groups","Pilih berbilang jawapan":"Choose multiple answers","Pilih 2 jawapan. Pilihan lengkap disemak secara automatik.":"Choose 2 answers. A complete selection is checked automatically.","Pilih 3 jawapan. Pilihan lengkap disemak secara automatik.":"Choose 3 answers. A complete selection is checked automatically.","Tekan kad kiri dan padanannya di kanan. Boleh juga seret kad kiri.":"Tap a card on the left, then its match on the right. You can also drag the left card.","Seret kad ke kotak yang betul, atau tekan kad kemudian tekan kotak.":"Drag a card to the correct box, or tap a card and then tap the box.","Kosongkan pilihan":"Clear selection","Pilih kad dahulu.":"Pick a card first.","Kad itu belum dimasukkan ke dalam kumpulan yang betul. Cuba lagi.":"That is not the right group yet. Try again.","Betul! Asingkan kad seterusnya.":"Right! Sort the next card.","Nyahpilih satu jawapan untuk menukar pilihan.":"Deselect one answer to change your choice.","Ada pilihan yang belum tepat. Cuba semak dan pilih semula.":"Some choices are not quite right. Check and try again.",
- "Bina jawapan":"Build the answer","Singkir pilihan tidak tepat":"Eliminate incorrect options","Tekan cebisan untuk membina jawapan mengikut urutan.":"Tap the pieces in order to build the answer.","Tekan cebisan huruf untuk membina jawapan.":"Tap the letter pieces to build the answer.","Tekan semua pilihan yang tidak menjawab soalan. Tinggalkan satu jawapan yang tepat.":"Tap every option that does not answer the question. Leave the one correct answer.","Jawapan tepat":"Correct answer","Pilihan tidak tepat":"Incorrect options","Cebisan jawapan kamu":"Your answer pieces","Keluarkan satu cebisan dahulu jika mahu menukar jawapan.":"Remove a piece first if you want to change the answer.","Jawapan belum tepat. Semak cebisan dan turutan pilihan kamu.":"Not quite right. Check the pieces and their order.",
+ "Bina jawapan":"Build the answer","Singkir pilihan tidak tepat":"Eliminate incorrect options","Tekan cebisan untuk membina jawapan mengikut urutan.":"Tap the pieces in order to build the answer.","Tekan cebisan huruf untuk membina jawapan.":"Tap the letter pieces to build the answer.","Tekan semua pilihan yang tidak tepat. Tinggalkan satu jawapan yang tepat.":"Tap every option that does not answer the question. Leave the one correct answer.","Jawapan tepat":"Correct answer","Pilihan tidak tepat":"Incorrect options","Cebisan jawapan kamu":"Your answer pieces","Keluarkan satu cebisan dahulu jika mahu menukar jawapan.":"Remove a piece first if you want to change the answer.","Jawapan belum tepat. Semak cebisan dan turutan pilihan kamu.":"Not quite right. Check the pieces and their order.",
  "Kad pernyataan":"Statement card","Seret kad pernyataan ke kotak Betul atau Salah. Boleh juga tekan kad, kemudian kotak.":"Drag the statement card into True or False. You can also tap the card, then the box.", "Kad kiri":"Left cards",
  'AKADEMI AKHLAK':'CHARACTER ACADEMY' ,'DUNIA BELAJAR • UMUR 5–12':'LEARNING WORLDS • AGES 5–12','Cilik pada usia, hebat pada akhlak.':'Young in years, great in character.',
  'Ikuti Adam dan Maryam merentasi enam dunia. Kenali adab, ibadah dan ilmu Islam. Setiap misi mempunyai 40 soalan interaktif.':'Join Adam and Maryam across six worlds. Discover good manners, worship and Islamic knowledge. Each mission has 40 interactive questions.',
@@ -1939,10 +1939,10 @@ function prep(){
 }
 const TYPE={build:'Bina jawapan',eliminate:'Singkir pilihan tidak tepat',sort:'Seret ke kumpulan',multi:'Pilih berbilang jawapan',choice:'Pilihan jawapan',tf:'Betul atau salah',order:'Susun urutan',match:'Padanan',drag:'Padanan',picture:'Padanan gambar',hidden:'Cari objek',memory:'Permainan memori',action:'Pilih tindakan',fill:'Lengkapkan perkataan',riddle:'Teka-teki',path:'Pilih laluan',sim:'Situasi harian'};
 function promptHint(c){
+ if(c.type==='eliminate')return 'Tekan semua pilihan yang tidak tepat. Tinggalkan satu jawapan yang tepat.';
  if(c.hint)return c.hint;
  if(c.answerCheckDrag)return 'Tekan kad, kemudian tekan kotak Betul atau Salah. Untuk menyeret kad, gerakkannya ke sisi dahulu.';
  if(c.type==='build')return c.buildJoin?'Tekan cebisan untuk membina jawapan mengikut urutan.':'Tekan cebisan huruf untuk membina jawapan.';
- if(c.type==='eliminate')return 'Tekan semua pilihan yang tidak menjawab soalan. Tinggalkan satu jawapan yang tepat.';
  if(c.type==='multi')return c.answers.length===3?'Pilih 3 jawapan. Pilihan lengkap disemak secara automatik.':'Pilih 2 jawapan. Pilihan lengkap disemak secara automatik.';
  return ({drag:'Tekan kad kiri, kemudian tekan pasangannya di kanan.',match:'Tekan kad kiri, kemudian tekan pasangannya di kanan.',sort:'Tekan kad, kemudian tekan kotak yang betul. Untuk menyeret kad, gerakkannya ke sisi dahulu.',order:'Tekan kad mengikut turutan.',memory:'Buka dua kad. Cuba cari yang sepadan.',hidden:'Cari benda yang dinyatakan dalam soalan. Tekan benda itu apabila kamu menjumpainya.',path:'Pilih jalan atau tindakan yang sesuai.',sim:'Bayangkan perkara ini berlaku pada kamu.'})[c.type]||'Pilih satu jawapan.';
 }
@@ -2048,7 +2048,9 @@ function challengeView(){
  const c=current();let body='';
  if(c.type==='order'){
    const arranged=run.order.length?'<ol class="order-box order-box-filled" aria-label="Urutan pilihan">'+run.order.map(i=>'<li>'+esc(c.items[i])+'</li>').join('')+'</ol>':'<p class="order-box order-box-empty">Belum ada pilihan.</p>';
-   body=arranged+'<div class="options">'+run.orderSource.map(i=>opt(i,c.items[i],'order','',run.order.includes(i)||run.solved?'disabled':'')).join('')+'</div><div class="actions">'+cmd('Susun semula','orderReset','soft',run.solved||!run.order.length?'disabled':'')+'</div>';
+   const available=run.orderSource.filter(i=>!run.order.includes(i));
+   const options=available.length?'<div class="options">'+available.map(i=>opt(i,c.items[i],'order')).join('')+'</div>':'';
+   body=arranged+options+'<div class="actions">'+cmd('Susun semula','orderReset','soft',run.solved||!run.order.length?'disabled':'')+'</div>';
  }else if(c.type==='match'||c.type==='drag'){
    const col=side=>'<div class="paircol" aria-label="'+(side?'Kad kanan':'Kad kiri')+'">'+(side?run.right:run.left).map(i=>{
     const done=run.matched.includes(i);
@@ -2066,11 +2068,13 @@ function challengeView(){
  }else if(c.type==='build'){
    const used=run.buildPicked, count=c.buildKey.length, filled=used.length;
    const chosen=used.map((i,j)=>opt(j,c.buildTiles[i],'buildRemove','',run.solved?'disabled':'')).join('');
-   const tiles=run.choice.map(i=>opt(i,c.buildTiles[i],'buildPick','',run.solved||used.includes(i)?'disabled':'')).join('');
+   const tiles=run.choice.filter(i=>!used.includes(i)).map(i=>opt(i,c.buildTiles[i],'buildPick','',run.solved?'disabled':'')).join('');
    body='<div class="mmc-build"><span class="mmc-modecount" role="status">'+filled+' / '+count+'</span><div class="mmc-buildtray" aria-label="Cebisan jawapan kamu">'+(filled?chosen:'<span class="muted">Belum ada pilihan.</span>')+'</div><div class="options mmc-buildtiles">'+tiles+'</div><div class="actions">'+cmd('Kosongkan pilihan','buildReset','soft',run.solved||!filled?'disabled':'')+'</div></div>';
  }else if(c.type==='multi'||c.type==='eliminate'){
-   const filled=run.multiPicked.length;
-   body='<div class="mmc-multi"><span class="mmc-modecount" role="status">'+filled+' / '+c.answers.length+'</span><div class="options">'+run.choice.map(i=>{
+   const filled=run.multiPicked.length, eliminate=c.type==='eliminate';
+   const visible=eliminate?run.choice.filter(i=>!run.multiPicked.includes(i)):run.choice;
+   body='<div class="mmc-multi"><span class="mmc-modecount" role="status">'+filled+' / '+c.answers.length+'</span><div class="options">'+visible.map(i=>{
+    if(eliminate)return opt(i,c.options[i],'multiPick',run.solved?'correct':'',filled===c.answers.length?'disabled':'');
     const chosen=run.multiPicked.includes(i);
     return opt(i,c.options[i],'multiPick',chosen?(run.solved?'correct':'selected'):'','aria-pressed="'+chosen+'"'+(run.solved?' disabled':''));
    }).join('')+'</div><div class="actions">'+cmd('Kosongkan pilihan','multiReset','soft',run.solved||!filled?'disabled':'')+'</div></div>';
@@ -2098,6 +2102,8 @@ function updateChallenge(action,i){
  action==='sortPut'?p.querySelector(run.selected===null?'[data-act=sortPick]':'[data-act=sortPut][data-i="'+i+'"]'):
  p.querySelector('[data-act="'+action+'"][data-i="'+i+'"]:not([disabled])')||
  p.querySelector('[data-act="'+action+'"]:not([disabled])')||
+ (action==='order'?p.querySelector('[data-act=orderReset]:not([disabled])'):null)||
+ (action==='multiPick'&&current().type==='eliminate'?p.querySelector('[data-act=multiReset]:not([disabled])'):null)||
  p.querySelector('.option:not([disabled])'));
  next?.focus({preventScroll:true});
  const prog=document.querySelector('#main progress');if(prog)prog.value=run.q+Number(run.solved);
