@@ -836,6 +836,7 @@ const key='mmc-ui-language';
 let en=false;
 try{en=localStorage.getItem(key)==='en'}catch{}
 const dictionary=new Map(Object.entries({
+ 'Pilih satu jawapan':'Choose one answer',
 "Tekan kad, kemudian tekan kotak Betul atau Salah. Untuk menyeret kad, gerakkannya ke sisi dahulu.":"Tap the card, then the True or False box. To drag, move the card sideways first.",
 "Tekan kad kiri, kemudian tekan pasangannya di kanan.":"Tap a card on the left, then its match on the right.",
 "Padankan setiap rukun Islam dengan contoh yang sesuai.":"Match each pillar of Islam with the correct example.",
@@ -1727,7 +1728,8 @@ function missionArt(id,kind='premium-detail-art',decorative=false){
 }
 function renderPreview(){
  const m=M[selectedMission-1], info=statusOf(m),tag=MISSION_CARD[m.id-1],q=info.saved?.q||(info.finished?QUESTIONS:0);
- const variants=[...new Set(m.challenges.map(q=>TYPE[q.type]))];
+ const activityTypes=['build','sort','match','drag','eliminate','order','memory','multi'];
+ const variants=[...new Set(m.challenges.map(q=>activityTypes.includes(q.type)?TYPE[q.type]:'Pilih satu jawapan'))];
  const action=info.locked?'<p class="preview-lock" role="note"><span aria-hidden="true">🔒 </span>Selesaikan <b>Misi '+(m.id-1)+': '+esc(M[m.id-2].title)+'</b> untuk membuka misi ini.</p>':
  cmd(info.saved?(info.saved.q===QUESTIONS?'Lihat keputusan':'Sambung misi →'):(info.done?'Main semula →':'Mula misi →'),'start','gold','data-i="'+m.id+'"');
  html(btn('← Senarai misi','world','plain small back')+
