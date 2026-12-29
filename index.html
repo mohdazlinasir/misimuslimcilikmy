@@ -2059,7 +2059,7 @@ function challengeView(){
    const arranged=run.order.length?'<ol class="order-box order-box-filled" aria-label="Urutan pilihan">'+run.order.map(i=>'<li>'+esc(c.items[i])+'</li>').join('')+'</ol>':'<p class="order-box order-box-empty">Belum ada pilihan.</p>';
    const available=run.orderSource.filter(i=>!run.order.includes(i));
    const options=available.length?'<div class="options">'+available.map(i=>opt(i,c.items[i],'order')).join('')+'</div>':'';
-   body=arranged+options+'<div class="actions">'+cmd('Susun semula','orderReset','soft',run.solved||!run.order.length?'disabled':'')+'</div>';
+   body=arranged+options+(run.solved?'':'<div class="actions">'+cmd('Susun semula','orderReset','soft',!run.order.length?'disabled':'')+'</div>');
  }else if(c.type==='match'||c.type==='drag'){
    const col=side=>'<div class="paircol" aria-label="'+(side?'Kad kanan':'Kad kiri')+'">'+(side?run.right:run.left).map(i=>{
     const done=run.matched.includes(i);
