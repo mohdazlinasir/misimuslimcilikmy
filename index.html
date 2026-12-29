@@ -2078,7 +2078,7 @@ function challengeView(){
    const used=run.buildPicked, count=c.buildKey.length, filled=used.length;
    const chosen=used.map((i,j)=>opt(j,c.buildTiles[i],'buildRemove','',run.solved?'disabled':'')).join('');
    const tiles=run.choice.filter(i=>!used.includes(i)).map(i=>opt(i,c.buildTiles[i],'buildPick','',run.solved?'disabled':'')).join('');
-   body='<div class="mmc-build"><span class="mmc-modecount" role="status">'+filled+' / '+count+'</span><div class="mmc-buildtray" aria-label="Cebisan jawapan kamu">'+(filled?chosen:'<span class="muted">Belum ada pilihan.</span>')+'</div><div class="options mmc-buildtiles">'+tiles+'</div><div class="actions">'+cmd('Kosongkan pilihan','buildReset','soft',run.solved||!filled?'disabled':'')+'</div></div>';
+   body='<div class="mmc-build"><span class="mmc-modecount" role="status">'+filled+' / '+count+'</span><div class="mmc-buildtray" aria-label="Cebisan jawapan kamu">'+(filled?chosen:'<span class="muted">Belum ada pilihan.</span>')+'</div><div class="options mmc-buildtiles">'+tiles+'</div>'+(run.solved?'':'<div class="actions">'+cmd('Kosongkan pilihan','buildReset','soft',!filled?'disabled':'')+'</div>')+'</div>';
  }else if(c.type==='multi'||c.type==='eliminate'){
    const filled=run.multiPicked.length, eliminate=c.type==='eliminate';
    const visible=eliminate?run.choice.filter(i=>!run.multiPicked.includes(i)):run.choice;
@@ -2086,7 +2086,7 @@ function challengeView(){
     if(eliminate)return opt(i,c.options[i],'multiPick',run.solved?'correct':'',filled===c.answers.length?'disabled':'');
     const chosen=run.multiPicked.includes(i);
     return opt(i,c.options[i],'multiPick',chosen?(run.solved?'correct':'selected'):'','aria-pressed="'+chosen+'"'+(run.solved?' disabled':''));
-   }).join('')+'</div><div class="actions">'+cmd('Kosongkan pilihan','multiReset','soft',run.solved||!filled?'disabled':'')+'</div></div>';
+   }).join('')+'</div>'+(run.solved?'':'<div class="actions">'+cmd('Kosongkan pilihan','multiReset','soft',!filled?'disabled':'')+'</div>')+'</div>';
  }else if(c.type==='memory'){
    body='<div class="options memory">'+run.cards.map(([pi,side],i)=>{const done=run.matched.includes(pi),open=done||run.flip.includes(i);return opt(i,open?c.pairs[pi][side]:'? Kad '+(i+1),'flip',done?'correct':open?'selected':'',done||run.solved||(run.memoryPreview&&run.memoryPreview!=='done')?'disabled':'')}).join('')+'</div>';
  }else {
