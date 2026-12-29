@@ -998,10 +998,10 @@ let en=false;
 try{en=localStorage.getItem(key)==='en'}catch{}
 const dictionary=new Map(Object.entries({
  'Pilih satu jawapan':'Choose one answer',
-"Tekan kad, kemudian tekan kotak Betul atau Salah. Untuk menyeret kad, gerakkannya ke sisi dahulu.":"Tap the card, then the True or False box. To drag, move the card sideways first.",
+"Seret kad ke kotak Betul atau Salah.":"Drag the card into the True or False box.",
 "Tekan kad kiri, kemudian tekan pasangannya di kanan.":"Tap a card on the left, then its match on the right.",
 "Padankan setiap rukun Islam dengan contoh yang sesuai.":"Match each pillar of Islam with the correct example.",
-"Tekan kad, kemudian tekan kotak yang betul. Untuk menyeret kad, gerakkannya ke sisi dahulu.":"Tap the card, then the correct box. To drag, move the card sideways first.",
+"Seret setiap kad ke kotak yang betul.":"Drag each card into the correct box.",
 
 "Lihat isi kad. Kad akan ditutup sebentar lagi.":"Look at the cards. They will turn over shortly.",
  '← Tetapan':'← Settings','Menu utama':'Main menu','Utama':'Home','Navigasi utama':'Main navigation','Langkau ke kandungan':'Skip to content','Pengembaraan':'Adventure','Panduan':'Guide','Kredit':'Credits','Tetapan':'Settings',
@@ -1948,12 +1948,12 @@ function prep(){
 }
 const TYPE={build:'Bina jawapan',eliminate:'Singkir pilihan tidak tepat',sort:'Seret ke kumpulan',multi:'Pilih berbilang jawapan',choice:'Pilihan jawapan',tf:'Betul atau salah',order:'Susun urutan',match:'Padanan',drag:'Padanan',picture:'Padanan gambar',hidden:'Cari objek',memory:'Permainan memori',action:'Pilih tindakan',fill:'Lengkapkan perkataan',riddle:'Teka-teki',path:'Pilih laluan',sim:'Situasi harian'};
 function promptHint(c){
+ if(c.type==='sort')return c.answerCheckDrag?'Seret kad ke kotak Betul atau Salah.':'Seret setiap kad ke kotak yang betul.';
  if(c.type==='eliminate')return 'Tekan semua pilihan yang tidak tepat. Tinggalkan satu jawapan yang tepat.';
  if(c.hint)return c.hint;
- if(c.answerCheckDrag)return 'Tekan kad, kemudian tekan kotak Betul atau Salah. Untuk menyeret kad, gerakkannya ke sisi dahulu.';
  if(c.type==='build')return c.buildJoin?'Tekan cebisan untuk membina jawapan mengikut urutan.':'Tekan cebisan huruf untuk membina jawapan.';
  if(c.type==='multi')return c.answers.length===3?'Pilih 3 jawapan. Pilihan lengkap disemak secara automatik.':'Pilih 2 jawapan. Pilihan lengkap disemak secara automatik.';
- return ({drag:'Tekan kad kiri, kemudian tekan pasangannya di kanan.',match:'Tekan kad kiri, kemudian tekan pasangannya di kanan.',sort:'Tekan kad, kemudian tekan kotak yang betul. Untuk menyeret kad, gerakkannya ke sisi dahulu.',order:'Tekan kad mengikut turutan.',memory:'Buka dua kad. Cuba cari yang sepadan.',hidden:'Cari benda yang dinyatakan dalam soalan. Tekan benda itu apabila kamu menjumpainya.',path:'Pilih jalan atau tindakan yang sesuai.',sim:'Bayangkan perkara ini berlaku pada kamu.'})[c.type]||'Pilih satu jawapan.';
+ return ({drag:'Tekan kad kiri, kemudian tekan pasangannya di kanan.',match:'Tekan kad kiri, kemudian tekan pasangannya di kanan.',order:'Tekan kad mengikut turutan.',memory:'Buka dua kad. Cuba cari yang sepadan.',hidden:'Cari benda yang dinyatakan dalam soalan. Tekan benda itu apabila kamu menjumpainya.',path:'Pilih jalan atau tindakan yang sesuai.',sim:'Bayangkan perkara ini berlaku pada kamu.'})[c.type]||'Pilih satu jawapan.';
 }
 function renderGame(){
  const m=mission(),c=current();
@@ -2330,6 +2330,8 @@ document.addEventListener('click',e=>{
  const cue=controlCueSerial;
  try{
  if(goTo){go(goTo);return}
+ // Sorting uses drag-and-drop for pointer input; keyboard and assistive activation still work.
+ if((act==='sortPick'||act==='sortPut')&&(e.detail>0||e.pointerType))return;
  if(screen==='game'&&['answer','left','right','sortPick','sortPut','buildPick','buildRemove','buildReset','multiPick','multiReset','order','orderReset','flip','next'].includes(act)){runAction(act,i);return}
  switch(act){
  case 'hero':state.hero=['Adam','Maryam'][i];save();render();main.querySelector('[data-i="'+i+'"]').focus();break;
