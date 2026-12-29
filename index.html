@@ -2058,6 +2058,10 @@ function modeRetry(message){
  sound('retry');run.hadError=true;remember();run.fail=-1;run.msg=message;
 }
 
+function clearSelectionControl(isSolved, selectedCount, action){
+ if(isSolved)return '';
+ return '<div class="actions">'+cmd('Kosongkan pilihan',action,'soft',selectedCount===0?'disabled':'')+'</div>';
+}
 function challengeView(){
  const c=current();let body='';
  if(c.type==='order'){
@@ -2085,7 +2089,7 @@ function challengeView(){
    const attrs=i=>(run.solved?'disabled ':'')+(words?'data-mmc-en="'+esc(words[i])+'"':'');
    const chosen=used.map((i,j)=>opt(j,c.buildTiles[i],'buildRemove','',attrs(i))).join('');
    const tiles=run.choice.filter(i=>!used.includes(i)).map(i=>opt(i,c.buildTiles[i],'buildPick','',attrs(i))).join('');
-   body='<div class="mmc-build"><span class="mmc-modecount" role="status">'+filled+' / '+count+'</span><div class="mmc-buildtray" aria-label="Cebisan jawapan kamu">'+(filled?chosen:'<span class="muted">Belum ada pilihan.</span>')+'</div><div class="options mmc-buildtiles">'+tiles+'</div>'+(run.solved?'':'<div class="actions">'+cmd('Kosongkan pilihan','buildReset','soft',!filled?'disabled':'')+'</div>')+'</div>';
+   body='<div class="mmc-build"><span class="mmc-modecount" role="status">'+filled+' / '+count+'</span><div class="mmc-buildtray" aria-label="Cebisan jawapan kamu">'+(filled?chosen:'<span class="muted">Belum ada pilihan.</span>')+'</div><div class="options mmc-buildtiles">'+tiles+'</div>'+clearSelectionControl(run.solved,filled,'buildReset')+'</div>';
  }else if(c.type==='multi'||c.type==='eliminate'){
    const filled=run.multiPicked.length, eliminate=c.type==='eliminate';
    const visible=eliminate?run.choice.filter(i=>!run.multiPicked.includes(i)):run.choice;
@@ -2093,7 +2097,7 @@ function challengeView(){
     if(eliminate)return opt(i,c.options[i],'multiPick',run.solved?'correct':'',filled===c.answers.length?'disabled':'');
     const chosen=run.multiPicked.includes(i);
     return opt(i,c.options[i],'multiPick',chosen?(run.solved?'correct':'selected'):'','aria-pressed="'+chosen+'"'+(run.solved?' disabled':''));
-   }).join('')+'</div>'+(run.solved?'':'<div class="actions">'+cmd('Kosongkan pilihan','multiReset','soft',!filled?'disabled':'')+'</div>')+'</div>';
+   }).join('')+'</div>'+clearSelectionControl(run.solved,filled,'multiReset')+'</div>';
  }else if(c.type==='memory'){
    body='<div class="options memory">'+run.cards.map(([pi,side],i)=>{const done=run.matched.includes(pi),open=done||run.flip.includes(i);return opt(i,open?c.pairs[pi][side]:'? Kad '+(i+1),'flip',done?'correct':open?'selected':'',done||run.solved||(run.memoryPreview&&run.memoryPreview!=='done')?'disabled':'')}).join('')+'</div>';
  }else {
