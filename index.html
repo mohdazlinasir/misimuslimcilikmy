@@ -455,10 +455,6 @@ html[data-mmc-palette=kopi-karamel]{--mmc-canvas:#f7ead6;--mmc-header:#f1d9b5;--
 html[data-mmc-palette=malam-obsidian]{--mmc-canvas:#15181d;--mmc-header:#20242a;--mmc-card:#282d35;--mmc-hero:#313741;--mmc-raised:#373e48;--mmc-border:#8a95a8;--mmc-ink:#ffffff;--mmc-muted:#cfd5df;--mmc-accent:#d6f86c;--mmc-cta:#c4f233;--mmc-cta-ink:#172100;--mmc-link:#defb9e;}
 html[data-mmc-palette=ungu-elektrik]{--mmc-canvas:#211050;--mmc-header:#2e1767;--mmc-card:#402282;--mmc-hero:#532a9c;--mmc-raised:#5b34aa;--mmc-border:#bd9dee;--mmc-ink:#fffaff;--mmc-muted:#efddff;--mmc-accent:#eec8ff;--mmc-cta:#a7f8ed;--mmc-cta-ink:#212552;--mmc-link:#dcfff9;}
 html[data-mmc-palette=ceri-pop]{--mmc-canvas:#fff0f3;--mmc-header:#ffd7de;--mmc-card:#fff9fb;--mmc-hero:#ffe1e8;--mmc-raised:#ffeaf0;--mmc-border:#a85b70;--mmc-ink:#471020;--mmc-muted:#692d44;--mmc-accent:#9e1537;--mmc-cta:#b20d32;--mmc-cta-ink:#ffffff;--mmc-link:#8e1635;}
-html[data-mmc-palette=hijau-pudina]{--mmc-canvas:#ecfaf3;--mmc-header:#c4efdc;--mmc-card:#f7fffb;--mmc-hero:#d3f3e5;--mmc-raised:#dff7ed;--mmc-border:#487c68;--mmc-ink:#15382b;--mmc-muted:#315848;--mmc-accent:#126344;--mmc-cta:#11664a;--mmc-cta-ink:#ffffff;--mmc-link:#11583f;}
-html[data-mmc-palette=lavender-lembut]{--mmc-canvas:#f6f0fc;--mmc-header:#e9dcfa;--mmc-card:#fdfaff;--mmc-hero:#eee2fa;--mmc-raised:#f0e6fa;--mmc-border:#86639c;--mmc-ink:#382346;--mmc-muted:#573b67;--mmc-accent:#713b8a;--mmc-cta:#713487;--mmc-cta-ink:#ffffff;--mmc-link:#652d7b;}
-html[data-mmc-palette=zamrud-malam]{--mmc-canvas:#09271f;--mmc-header:#10372b;--mmc-card:#164538;--mmc-hero:#185744;--mmc-raised:#1c5545;--mmc-border:#74bca2;--mmc-ink:#f1fff9;--mmc-muted:#c1ecda;--mmc-accent:#9af1ce;--mmc-cta:#a6f4d0;--mmc-cta-ink:#11382a;--mmc-link:#b5f8dc;}
-html[data-mmc-palette=biru-samudera]{--mmc-canvas:#101e37;--mmc-header:#182d4c;--mmc-card:#203b60;--mmc-hero:#234a73;--mmc-raised:#24476e;--mmc-border:#83accf;--mmc-ink:#f3f9ff;--mmc-muted:#d2e6ff;--mmc-accent:#98d9ff;--mmc-cta:#98dcff;--mmc-cta-ink:#102c47;--mmc-link:#addefd;}
 html[data-mmc-palette]{--ink:var(--mmc-ink);--muted:var(--mmc-muted);--deep:var(--mmc-link);--green:var(--mmc-accent);--gold:var(--mmc-cta);--cream:var(--mmc-canvas);--paper:var(--mmc-card);--line:var(--mmc-border)}
 html[data-mmc-palette][data-mmc-scheme] body{background:var(--mmc-canvas);color:var(--ink)}
 html[data-mmc-palette][data-mmc-scheme] :is(.top,.skip){background:var(--mmc-header);color:var(--ink);border-color:var(--line)}
@@ -713,9 +709,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 "use strict";
 (()=>{
  const key='mmc-display-mode-v1';
- const palettes={"ungu-elektrik":["Ungu Elektrik","dark","#2e1767"],"mangga-tropika":["Mangga Tropika","light","#ffe08a"],"awan-kobalt":["Awan Kobalt","light","#d3eaff"],"kopi-karamel":["Kopi Karamel","light","#f1d9b5"],"malam-obsidian":["Malam Obsidian","dark","#20242a"],"ceri-pop":["Ceri Pop","light","#ffd7de"],"hijau-pudina":["Hijau Pudina","light","#c4efdc"],"lavender-lembut":["Lavender Lembut","light","#e9dcfa"],"zamrud-malam":["Zamrud Malam","dark","#10372b"],"biru-samudera":["Biru Samudera","dark","#182d4c"]};
+ const palettes={"ungu-elektrik":["Ungu Elektrik","dark","#2e1767"],"mangga-tropika":["Mangga Tropika","light","#ffe08a"],"awan-kobalt":["Awan Kobalt","light","#d3eaff"],"kopi-karamel":["Kopi Karamel","light","#f1d9b5"],"malam-obsidian":["Malam Obsidian","dark","#20242a"],"ceri-pop":["Ceri Pop","light","#ffd7de"]};
  const modes=Object.keys(palettes);
- const swatches={"ungu-elektrik":["#2e1767","#402282","#a7f8ed"],"mangga-tropika":["#ffe08a","#fffaf0","#b64108"],"awan-kobalt":["#d3eaff","#f8fcff","#154bc7"],"kopi-karamel":["#f1d9b5","#fff9ee","#994714"],"malam-obsidian":["#20242a","#282d35","#c4f233"],"ceri-pop":["#ffd7de","#fff9fb","#b20d32"],"hijau-pudina":["#c4efdc","#f7fffb","#11664a"],"lavender-lembut":["#e9dcfa","#fdfaff","#713487"],"zamrud-malam":["#10372b","#164538","#a6f4d0"],"biru-samudera":["#182d4c","#203b60","#98dcff"]};
+ const swatches={"ungu-elektrik":["#2e1767","#402282","#a7f8ed"],"mangga-tropika":["#ffe08a","#fffaf0","#b64108"],"awan-kobalt":["#d3eaff","#f8fcff","#154bc7"],"kopi-karamel":["#f1d9b5","#fff9ee","#994714"],"malam-obsidian":["#20242a","#282d35","#c4f233"],"ceri-pop":["#ffd7de","#fff9fb","#b20d32"]};
  let mode='ungu-elektrik';
  try{const saved=localStorage.getItem(key);if(modes.includes(saved))mode=saved;else if(saved==='bara-tembaga')mode='ceri-pop';}catch{}
  function apply(){
@@ -745,7 +741,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
  });
  document.addEventListener('DOMContentLoaded',()=>window.MMC_I18N?.register({
-  'Paparan':'Display','Mod warna':'Colour mode','Gelap':'Dark',"Hijau Pudina":"Mint Green","Lavender Lembut":"Soft Lavender","Zamrud Malam":"Midnight Emerald","Biru Samudera":"Ocean Blue"
+  'Paparan':'Display','Mod warna':'Colour mode','Gelap':'Dark'
  }),{once:true});
 })();
 </script>
