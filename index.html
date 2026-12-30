@@ -373,9 +373,17 @@ footer{max-width:1272px;justify-content:space-between;border-top:1px solid #e6e8
 
 /* Extra breathing room for the header controls on phones */
 @media(max-width:600px){
- .top .bar{flex-wrap:wrap;row-gap:.52rem}
- .top .bar .hud{gap:.48rem;margin-inline-start:auto}
- .top .bar .hud #totals:not(:empty){padding:.25rem .49rem;margin-inline-end:.16rem;word-spacing:.12em}
+ .top .bar{flex-wrap:nowrap;gap:.4rem}
+ .top .bar .brand.has-duo{flex:0 1 clamp(6rem,31vw,9rem);grid-template-columns:minmax(0,1fr)}
+ .top .bar .brand.has-duo .user-brand{width:100%}
+ .top .bar .hud{flex:0 0 auto;gap:.35rem;margin-inline-start:auto}
+ .top .bar .hud #totals:not(:empty){padding:.25rem .36rem;margin-inline-end:0;word-spacing:normal}
+}
+@media(max-width:360px){
+ .top .bar{padding-inline:.6rem;gap:.3rem}
+ .top .bar .hud{gap:.25rem}
+ .top .bar .brand.has-duo .brand-name small{letter-spacing:.07em}
+ .top .bar .hud #totals:not(:empty){display:inline-block}
 }
 /* MMC display preference: Langit Nilam. No image or audio filters. */
 .mmc-display label{display:block;font-weight:750}
