@@ -1031,7 +1031,7 @@ const dictionary=new Map(Object.entries({
  "Kad pernyataan":"Statement card","Seret kad pernyataan ke kotak Betul atau Salah. Boleh juga tekan kad, kemudian kotak.":"Drag the statement card into True or False. You can also tap the card, then the box.", "Kad kiri":"Left cards",
  'AKADEMI AKHLAK':'CHARACTER ACADEMY' ,'DUNIA BELAJAR • UMUR 5–12':'LEARNING WORLDS • AGES 5–12','Cilik pada usia, hebat pada akhlak.':'Young in years, great in character.',
  'Ikuti Adam dan Maryam merentasi enam dunia. Kenali adab, ibadah dan ilmu Islam. Setiap misi mempunyai 40 soalan interaktif.':'Join Adam and Maryam across six worlds. Discover good manners, worship and Islamic knowledge. Each mission has 40 interactive questions.',
- 'Mula bermain →':'Start playing →','Sambung bermain':'Continue playing','Mula pengembaraan baharu':'Start a new adventure','Mulakan semula dari Misi 1? Semua rekod kemajuan, bintang, XP dan sijil dalam permainan untuk profil ini akan dipadam. Tindakan ini tidak boleh dibatalkan.':'Start again from Mission 1? All progress, stars, XP and the in-game certificate for this profile will be deleted. This cannot be undone.','Padam rekod dan mula semula':'Delete progress and start again','Rekod tidak dipadam. Muat semula halaman dan cuba lagi.':'Progress was not deleted. Reload the page and try again.','Rekod tidak dapat dipadam. Cuba lagi.':'Progress could not be deleted. Try again.','Lihat enam dunia':'Explore the six worlds','Bersama Adam & Maryam':'Meet Adam & Maryam','Model 3D Adam dan Maryam di perkampungan mini':'3D models of Adam and Maryam in a miniature village',
+ 'Mula bermain →':'Start playing →','Sambung bermain':'Continue playing','Mula pengembaraan baharu':'Start a new adventure','Mulakan semula dari Misi 1? Semua rekod kemajuan, bintang, XP dan sijil dalam permainan untuk profil ini akan dipadam. Tindakan ini tidak boleh dibatalkan.':'Start again from Mission 1? All progress, stars, XP and the in-game certificate for this profile will be deleted. This cannot be undone.','Padam rekod dan mula semula':'Delete progress and start again','Rekod tidak dipadam. Muat semula halaman dan cuba lagi.':'Progress was not deleted. Reload the page and try again.','Rekod tidak dapat dipadam. Cuba lagi.':'Progress could not be deleted. Try again.','Lihat Enam Dunia':'Explore The Six Worlds','Bersama Adam & Maryam':'Meet Adam & Maryam','Model 3D Adam dan Maryam di perkampungan mini':'3D models of Adam and Maryam in a miniature village',
  'PETA PENGEMBARAAN':'ADVENTURE MAP','Enam dunia untuk diterokai':'Six worlds to explore','Lima misi setiap dunia, dengan 40 soalan bagi setiap misi.':'Five missions per world, with 40 questions in each mission.',
  'Kandungan permainan':'Game at a glance','Dunia pembelajaran':'Learning worlds','Misi interaktif':'Interactive missions','Soalan interaktif':'Interactive questions','RUANG PEMAIN':'PLAYER AREA','Pengembaraan kamu':'Your adventure','Pengembaraan saya':'My adventure',
  'Koleksi lencana':'Badges','Rekod pencapaian':'Achievements','Sijil digital':'Digital certificate','Cara bermain':'How to play','Nama panggilan':'Nickname','Pilih watak':'Choose a character','← Menu utama':'← Main menu','← Nama panggilan':'← Nickname','← Panduan':'← Guide',
@@ -1194,6 +1194,10 @@ function feedback(raw){
  if(body.endsWith(' Cuba lagi.')){body=body.slice(0,-' Cuba lagi.'.length);post=' Try again.'}
  return pre+tr(body)+post;
 }
+function labelInitials(value){
+ let words=0;
+ return value.replace(/(^|\s)(\p{L})/gu,(match,space,letter)=>++words<=2?space+letter.toUpperCase():match);
+}
 function translateNode(node){
  const el=node.parentElement;if(!el||el.closest('script,style,[data-mmc-i18n-skip]'))return;
  const last=textEntries.get(node);
@@ -1206,6 +1210,7 @@ function translateNode(node){
  let current=raw;
  if(date){try{current=new Intl.DateTimeFormat(en?'en-MY':'ms-MY',{dateStyle:'long',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'))}catch{}}
  else if(en)current=explicit??(el.closest('#challenge .feedback p')?feedback(raw):tr(raw));
+ if(el.matches('button.btn,a.btn,label.field'))current=labelInitials(current);
  if(current!==node.data)node.data=current;
  textEntries.set(node,{raw,current});
 }
@@ -1801,7 +1806,7 @@ function render(){
  const newPlayer=!state.intro;
  const hasPlayed=count()>0||Object.values(state.sessions).some(session=>session.q>0);
  const title=screen==='menu'&&state.name?'Selamat datang, '+state.name+'!':null;
- const hero='<section class="hero launchpad"><div class="hero-copy"><span class="hero-tag"><span aria-hidden="true">✦</span> DUNIA BELAJAR • UMUR 5–12</span><h1 tabindex="-1">'+(title?esc(title):'Misi Muslim<br><em>Cilik</em>')+'</h1><p class="hero-sub">Cilik pada usia, hebat pada akhlak.</p><p>Ikuti Adam dan Maryam merentasi enam dunia. Kenali adab, ibadah dan ilmu Islam. Setiap misi mempunyai 40 soalan interaktif.</p><div class="actions">'+(canRestartAdventure()?cmd('Mula pengembaraan baharu','restartAdventure','gold'):btn(hasPlayed?'Sambung bermain':'Mula bermain →',newPlayer?'profile':'map','gold'))+'<a class="btn outline-hero" href="#jelajah" data-world-jump>Lihat enam dunia</a>'+btn('Pasang aplikasi','install','outline-hero')+btn('Profil pemain','profiles','outline-hero')+'</div></div><div class="hero-art user-hero-art"><img class="hero-render supplied-logo" width="1536" height="1024" alt="Misi Muslim Cilik, permainan pendidikan Islamik" src="'+esc(asset('assets/images/logo-pengguna.webp'))+'"></div></section>';
+ const hero='<section class="hero launchpad"><div class="hero-copy"><span class="hero-tag"><span aria-hidden="true">✦</span> DUNIA BELAJAR • UMUR 5–12</span><h1 tabindex="-1">'+(title?esc(title):'Misi Muslim<br><em>Cilik</em>')+'</h1><p class="hero-sub">Cilik pada usia, hebat pada akhlak.</p><p>Ikuti Adam dan Maryam merentasi enam dunia. Kenali adab, ibadah dan ilmu Islam. Setiap misi mempunyai 40 soalan interaktif.</p><div class="actions">'+(canRestartAdventure()?cmd('Mula pengembaraan baharu','restartAdventure','gold'):btn(hasPlayed?'Sambung bermain':'Mula bermain →',newPlayer?'profile':'map','gold'))+'<a class="btn outline-hero" href="#jelajah" data-world-jump>Lihat Enam Dunia</a>'+btn('Pasang aplikasi','install','outline-hero')+btn('Profil pemain','profiles','outline-hero')+'</div></div><div class="hero-art user-hero-art"><img class="hero-render supplied-logo" width="1536" height="1024" alt="Misi Muslim Cilik, permainan pendidikan Islamik" src="'+esc(asset('assets/images/logo-pengguna.webp'))+'"></div></section>';
  const mapPreview='<section class="world-section" id="jelajah"><div class="section-head"><div><span class="kicker">PETA PENGEMBARAAN</span><h2>Enam dunia untuk diterokai</h2></div><p class="muted">Pilih kad dunia untuk melihat misi dan mula bermain.</p></div><div class="grid world-grid">'+W.map((w,i)=>worldButton(w,i,true)).join('')+'</div></section>';
  html(hero+'<section class="fact-strip" aria-label="Kandungan permainan"><div><b>06</b><span>Dunia pembelajaran</span></div><div><b>30</b><span>Misi interaktif</span></div><div><b>1,200</b><span>Soalan interaktif</span></div></section>'+mapPreview);
  break;
@@ -2499,6 +2504,8 @@ document.addEventListener('submit',e=>{
   }
   go('profiles');
   note('Nama profil dikemas kini.');
+  const confirmation=main.querySelector('#note');
+  if(confirmation)setTimeout(()=>{if(confirmation.isConnected)confirmation.hidden=true},3000);
   main.querySelector('[data-act=renameProfile][data-i="'+i+'"]')?.focus({preventScroll:true});
   return;
  }
