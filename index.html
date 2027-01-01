@@ -2359,8 +2359,9 @@ function playProfileTap(){
  return true;
 }
 document.addEventListener('click',e=>{
- const button=e.target.closest('#profile button[type="submit"]');
- if(e.isTrusted&&button&&!button.disabled&&screen==='profile'&&button.form&&playProfileTap()){
+ const button=e.target.closest('#profile button[type="submit"],#rename-profile button[type="submit"]');
+ const formScreen=button?.form?.id==='rename-profile'?'renameProfile':'profile';
+ if(e.isTrusted&&button&&!button.disabled&&screen===formScreen&&button.form&&playProfileTap()){
   profileClickCues.add(button.form);
   const form=button.form;
   setTimeout(()=>profileClickCues.delete(form),0);
@@ -2369,7 +2370,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest?.('button,summary,a.btn,a[data-world-jump],input[type=checkbox],input[type=radio]');
  if(!b||b.matches('.mmc-language,:disabled,[aria-disabled=true],[data-mmc-accept],[data-mmc-cancel]'))return;
- if(b.type==='submit'&&b.form?.id==='profile')return;
+ if(b.type==='submit'&&['profile','rename-profile'].includes(b.form?.id))return;
  const goTo=b.dataset.go,act=b.dataset.act,i=Number(b.dataset.i);
  const cue=controlCueSerial;
  try{
@@ -2494,11 +2495,12 @@ document.addEventListener('submit',e=>{
  if(e.target.id==='rename-profile'){
   e.preventDefault();
   if(screen!=='renameProfile'||!renameTarget)return;
+  const preserveTap=profileClickCues.delete(e.target)||playProfileTap();
   const {i,person}=renameTarget;
   const input=e.target.elements.nickname;
   const name=input.value.trim().slice(0,32);
   if(!name){note('Masukkan nama panggilan yang tidak kosong.');input.focus();return}
-  if(profiles[i]!==person){go('profiles');return}
+  if(profiles[i]!==person){go('profiles',false,preserveTap);return}
   if(name!==person.name){
    // Refuse stale writes rather than overwriting progress from another open tab.
    const snapshot=arr=>JSON.stringify(arr.map(p=>p?clean(p):null));
@@ -2513,7 +2515,7 @@ document.addEventListener('submit',e=>{
    if(!writeProfiles(slots,activeProfile,nextState)){note('Nama tidak dapat disimpan. Cuba lagi.');return}
    profiles=slots;state=nextState;
   }
-  go('profiles');
+  go('profiles',false,preserveTap);
   note('Nama profil dikemas kini.');
   const confirmation=main.querySelector('#note');
   if(confirmation)setTimeout(()=>{if(confirmation.isConnected)confirmation.hidden=true},3000);
