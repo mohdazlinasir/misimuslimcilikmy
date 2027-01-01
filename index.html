@@ -294,6 +294,7 @@ footer{max-width:1272px;justify-content:space-between;border-top:1px solid #e6e8
 @media(max-width:420px){.studio-world-card .body{padding-right:.68rem}.studio-world-arrow{display:none}}
 
 .profile-list{display:grid;gap:.65rem;margin:1rem 0}
+.profile-list:has(.mmc-inline-confirm) + .profile-actions{display:none}
 .profile-tile{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;border:1px solid var(--line);border-radius:1rem;padding:.55rem .65rem;background:#fbf9ee;overflow-wrap:anywhere}
 .profile-tile img{width:3rem;height:3.45rem;object-fit:contain}
 .profile-tile div{min-width:5rem;flex:1}
@@ -1831,7 +1832,7 @@ function render(){
   cmd('Padam profil','deleteProfile','danger','data-i="'+i+'" aria-describedby="local-profile-name-'+i+'"')+'</div>':'').join('');
  html('<section class="panel narrow">'+top('','Profil pemain','Pilih profil untuk sambung bermain atau tambah pemain baharu.')+
   (cards?'<div class="profile-list">'+cards+'</div>':'<p>Belum ada profil pemain.</p>')+
-  '<div class="actions">'+cmd('Tambah profil','addProfile','gold')+(state.intro?btn('Ke peta','map'):'')+'</div>'+noteEl+noSave()+'</section>');
+  '<div class="actions profile-actions">'+cmd('Tambah profil','addProfile','gold')+(state.intro?btn('Ke peta','map'):'')+'</div>'+noteEl+noSave()+'</section>');
  break;
  }
  case 'renameProfile':
