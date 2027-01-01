@@ -763,7 +763,7 @@ main .cert.cert-cartoon::before{content:"";position:absolute;inset:0;z-index:-1;
 main .cert.cert-cartoon .cert-copy{width:100%;min-width:0;text-shadow:0 1px 0 #fff9e8}
 main .cert.cert-cartoon .kicker{color:#654293;font-size:clamp(.72rem,1.25vw,.98rem);letter-spacing:.1em;font-weight:800}
 main .cert.cert-cartoon h1{color:#43246a;font-size:clamp(1.25rem,3vw,2.65rem);line-height:1.07;margin:.58em 0;outline:0}
-main .cert.cert-cartoon .name{color:#146350;font-size:clamp(1.5rem,4.3vw,3.2rem);line-height:1.1;margin:.15em 0 .45em;overflow-wrap:anywhere}
+main .cert.cert-cartoon .name{color:#000;font-size:clamp(1.5rem,4.3vw,3.2rem);line-height:1.1;margin:.15em 0 .45em;overflow-wrap:anywhere}
 main .cert.cert-cartoon p{margin:.56em 0;font-size:clamp(.9rem,1.4vw,1.04rem);line-height:1.45}
 main .cert.cert-cartoon small{color:#5d4e65;display:block;line-height:1.4;font-size:.78rem;margin-top:1em}
 @media screen and (max-width:720px){
@@ -818,14 +818,14 @@ main .cert.cert-cartoon p{font-size:11pt}
   main .cert.cert-cartoon { width:282mm; padding:12mm 60mm; min-height:0; aspect-ratio:3/2; }
   main .cert.cert-cartoon .cert-copy { color:#23172c; text-shadow:none; }
   main .cert.cert-cartoon h1 { color:#30204c; font-size:30pt; line-height:1.07; margin:.25em 0 .55em; font-weight:800; }
-  main .cert.cert-cartoon .name { color:#104942; font-size:38pt; line-height:1.08; margin:.14em 0 .4em; font-weight:800; text-wrap:balance; }
+  main .cert.cert-cartoon .name { color:#000; font-size:38pt; line-height:1.08; margin:.14em 0 .4em; font-weight:800; text-wrap:balance; }
   main .cert.cert-cartoon p { color:#23172c; font-size:20pt; line-height:1.25; margin:.46em 0; font-weight:650; text-wrap:pretty; }
   main .cert.cert-cartoon p b { color:#23172c; font-weight:850; }
 }
 </style><style id="mmc-certificate-closing">
 main .cert.cert-cartoon p.cert-closing{font-weight:700;text-shadow:none;margin:.65em 0;color:#23172c}
 .cert-closing span{display:block;text-wrap:balance}
-.cert-closing .cert-syabas{font-size:1.15em;line-height:1.15;color:#104942;font-weight:800}
+.cert-closing .cert-syabas{font-size:1.15em;line-height:1.15;color:#000;font-weight:800}
 .cert-closing .cert-thanks{margin-top:.28em}
 @media print{
  main .cert.cert-cartoon p.cert-closing{font-size:18pt;line-height:1.17;margin:.52em 0}
@@ -1059,7 +1059,7 @@ const dictionary=new Map(Object.entries({
  'Sijil digital terkunci':'Digital certificate locked','Selesaikan semua 30 misi. Sijil akan memaparkan nama panggilan, tarikh selesai dan jumlah bintang.':'Complete all 30 missions to see your nickname, completion date and star total on the certificate.',
  'Lihat rekod pencapaian':'View achievements','Hidupkan kesan bunyi':'Enable sound effects','Bunyi latar semasa menjawab':'Ambient sound during questions','Kelantangan:':'Volume:',
  'Dengar contoh':'Listen to samples','Ketik':'Tap','Jawapan tepat':'Correct answer','Cuba lagi':'Try again','Misi selesai':'Mission complete','Dunia terbuka':'World unlocked','Uji suara Melayu':'Test Malay voice',
- 'Profil pemain':'Player profiles','Pilih profil untuk sambung bermain atau tambah pemain baharu.':'Choose a profile to continue, or add a new player.','Profil baharu belum disimpan. Semak ruang simpanan atau tetapan pelayar, kemudian cuba lagi.':'The new profile was not saved. Check browser storage or settings, then try again.','Tambah profil':'Add profile','Padam profil':'Delete profile','Padam profil ini dan semua kemajuannya? Tindakan ini tidak boleh dibatalkan.':'Delete this profile and all its progress? This cannot be undone.','Profil tidak dapat dipadam. Cuba lagi.':'The profile could not be deleted. Try again.','Profil aktif':'Active profile','Guna profil ini':'Use this profile','Ke profil pemain':'Back to player profiles','Belum ada profil pemain.':'There are no player profiles yet.','Setiap profil menyimpan nama dan kemajuan sendiri.':'Each profile keeps its own name and progress.',
+ 'Profil pemain':'Player profiles','Pilih profil untuk sambung bermain atau tambah pemain baharu.':'Choose a profile to continue, or add a new player.','Profil baharu belum disimpan. Semak ruang simpanan atau tetapan pelayar, kemudian cuba lagi.':'The new profile was not saved. Check browser storage or settings, then try again.','Tambah profil':'Add profile','Tukar nama':'Change name','Simpan nama':'Save name','Nama profil dikemas kini.':'Profile name updated.','Nama tidak dapat disimpan. Cuba lagi.':'The name could not be saved. Try again.','Profil telah berubah. Muat semula halaman dan cuba lagi.':'Profiles have changed. Reload the page and try again.','Padam profil':'Delete profile','Padam profil ini dan semua kemajuannya? Tindakan ini tidak boleh dibatalkan.':'Delete this profile and all its progress? This cannot be undone.','Profil tidak dapat dipadam. Cuba lagi.':'The profile could not be deleted. Try again.','Profil aktif':'Active profile','Guna profil ini':'Use this profile','Ke profil pemain':'Back to player profiles','Belum ada profil pemain.':'There are no player profiles yet.','Setiap profil menyimpan nama dan kemajuan sendiri.':'Each profile keeps its own name and progress.',
  'Kemajuan dan privasi':'Progress and privacy','Nama panggilan dan kemajuan disimpan pada pelayar ini sahaja.':'Your nickname and progress are stored only in this browser.',
  'Selepas pengesahan, semua profil pemain, bintang, XP dan kemajuan yang tersimpan dalam pelayar ini akan dipadam. Aplikasi akan dimuat semula.':'After confirmation, all player profiles, stars, XP and progress saved in this browser will be deleted. The app will reload.',
  'Padam semua profil pemain, bintang, XP dan kemajuan dalam pelayar ini? Aplikasi akan dimuat semula. Tindakan ini tidak boleh dibatalkan.':'Delete all player profiles, stars, XP and progress saved in this browser? The app will reload. This cannot be undone.',
@@ -1374,7 +1374,7 @@ function answerMode(q,v){
 const M=window.MMC_MISSIONS.map((m,i)=>({...m,challenges:m.challenges.map((q,j)=>answerMode(q,MMC_ANSWER_MODES[i][j]))})), KEY='mmc-azli-v1', PROFILE_KEY='mmc-azli-profiles-v1', A=window.MMC_MEDIA||{};
 const main=document.querySelector('main'), totals=document.querySelector('#totals');
 const blank=()=>({v:1,pendingResult:null,name:'',hero:'Adam',intro:false,done:{},completed40:{},sessions:{},lastMission:0,date:'',audio:true,ambience:true,vol:60,motion:false});
-let profiles=[], activeProfile=0, newProfileSlot=null;
+let profiles=[], activeProfile=0, newProfileSlot=null, renameTarget=null;
 let state=blank(), flash='', screen='splash', world=0, selectedMission=1, run=null, saveOK=true, showSeq=0;
 // Retire the old PIN and time-limit record without changing player data.
 try{localStorage.removeItem('mmc-azli-parent-v1')}catch{}
@@ -1789,6 +1789,7 @@ function go(to,keep=false,preserveNavigationTap=false){
  }
  if(to!=='game')quiet(preserveNavigationTap);
  if(to==='profiles'||to==='menu')newProfileSlot=null;
+ if(to!=='renameProfile')renameTarget=null;
  screen=to;render();headerJump();
 }
 function render(){
@@ -1810,12 +1811,18 @@ function render(){
   '<div class="eyeline profile-tile">'+profileAvatar(person.hero,'rimless-avatar')+'<div><b id="local-profile-name-'+i+'">'+esc(person.name)+'</b><p class="muted">'+Object.keys(person.done).length+' / 30 misi selesai</p></div>'+
   (i===activeProfile?'<span class="pill">Profil aktif</span>':'')+
   (i!==activeProfile?cmd('Guna profil ini','useProfile','soft','data-i="'+i+'" aria-describedby="local-profile-name-'+i+'"'):'')+
+  cmd('Tukar nama','renameProfile','plain','data-i="'+i+'" aria-describedby="local-profile-name-'+i+'"')+
   cmd('Padam profil','deleteProfile','danger','data-i="'+i+'" aria-describedby="local-profile-name-'+i+'"')+'</div>':'').join('');
  html('<section class="panel narrow">'+top('','Profil pemain','Pilih profil untuk sambung bermain atau tambah pemain baharu.')+
   (cards?'<div class="profile-list">'+cards+'</div>':'<p>Belum ada profil pemain.</p>')+
-  '<div class="actions">'+cmd('Tambah profil','addProfile','gold')+(state.intro?btn('Ke peta','map'):'')+'</div>'+noSave()+'</section>');
+  '<div class="actions">'+cmd('Tambah profil','addProfile','gold')+(state.intro?btn('Ke peta','map'):'')+'</div>'+noteEl+noSave()+'</section>');
  break;
  }
+ case 'renameProfile':
+ if(!renameTarget){screen='profiles';render();break}
+ html('<section class="panel narrow">'+top('','Tukar nama')+
+ '<form id="rename-profile" novalidate><label class="field">Nama panggilan<input name="nickname" type="text" maxlength="32" value="'+esc(renameTarget.person.name)+'" required autocomplete="off"></label><div class="actions"><button type="submit" class="btn gold">Simpan nama</button>'+btn('Batal','profiles','plain')+'</div></form>'+noteEl+'</section>');
+ break;
  case 'profile':
  html('<section class="panel narrow">'+(newProfileSlot===null?'':btn('Ke profil pemain','profiles','plain small'))+top('','Siapakah nama panggilan kamu?','Gunakan nama panggilan sahaja. Nama ini disimpan dalam pelayar dan digunakan pada sijil.')+
  '<form id="profile" novalidate><label class="field">Nama panggilan<input name="nickname" type="text" maxlength="32" value="'+esc(newProfileSlot===null?state.name:'')+'" placeholder="Contoh: Bintang Kecil" required autocomplete="off"></label><button type="submit" class="btn gold">Simpan dan pilih watak</button></form>'+noteEl+noSave()+'</section>');
@@ -2395,6 +2402,11 @@ document.addEventListener('click',e=>{
   const slot=profiles.findIndex(p=>!p);
   newProfileSlot=slot===-1?profiles.length:slot;go('profile');navigationTap();return;
  }
+ case 'renameProfile':{
+  if(screen!=='profiles'||!Number.isInteger(i)||i<0||!profiles[i])return;
+  renameTarget={i,person:profiles[i]};
+  go('renameProfile');break;
+ }
  case 'deleteProfile':{
   if(screen!=='profiles'||!Number.isInteger(i)||i<0||!profiles[i])return;
   const question='Padam profil ini dan semua kemajuannya? Tindakan ini tidak boleh dibatalkan.';
@@ -2463,6 +2475,33 @@ document.addEventListener('click',e=>{
  }
 });
 document.addEventListener('submit',e=>{
+ if(e.target.id==='rename-profile'){
+  e.preventDefault();
+  if(screen!=='renameProfile'||!renameTarget)return;
+  const {i,person}=renameTarget;
+  const input=e.target.elements.nickname;
+  const name=input.value.trim().slice(0,32);
+  if(!name){note('Masukkan nama panggilan yang tidak kosong.');input.focus();return}
+  if(profiles[i]!==person){go('profiles');return}
+  if(name!==person.name){
+   // Refuse stale writes rather than overwriting progress from another open tab.
+   const snapshot=arr=>JSON.stringify(arr.map(p=>p?clean(p):null));
+   try{
+    const saved=JSON.parse(localStorage.getItem(PROFILE_KEY));
+    if(saved?.v!==1||saved.active!==activeProfile||!Array.isArray(saved.slots)||
+      snapshot(saved.slots)!==snapshot(profiles))throw Error();
+   }catch{note('Profil telah berubah. Muat semula halaman dan cuba lagi.');return}
+   const slots=profiles.slice();
+   slots[i]={...person,name};
+   const nextState=i===activeProfile?slots[i]:state;
+   if(!writeProfiles(slots,activeProfile,nextState)){note('Nama tidak dapat disimpan. Cuba lagi.');return}
+   profiles=slots;state=nextState;
+  }
+  go('profiles');
+  note('Nama profil dikemas kini.');
+  main.querySelector('[data-act=renameProfile][data-i="'+i+'"]')?.focus({preventScroll:true});
+  return;
+ }
  if(e.target.id!=='profile')return;
  e.preventDefault();
  const form=e.target;
