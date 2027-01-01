@@ -1195,8 +1195,19 @@ function feedback(raw){
  return pre+tr(body)+post;
 }
 function labelInitials(value){
- let words=0;
- return value.replace(/(^|\s)(\p{L})/gu,(match,space,letter)=>++words<=2?space+letter.toUpperCase():match);
+ return value.replace(/(^|[\s(/“])(\p{L})/gu,(_,space,letter)=>space+letter.toUpperCase());
+}
+const uiControls='button.btn,a.btn,[data-act=sortPut]';
+const uiCaptions='h1,h2,h3,h4,legend,label,summary,select option,.kicker,.pill,.mission-meta,.mission-state,.world-card .body strong,.mission-card-copy strong,.brief-index,.brief-badges > span,.part-tiles b,.part-tiles small,.story-box b,.fact-strip span,.hero-tag,.hero-caption,.mmc-theme-caption,.mmc-theme-name > span:first-child,.mmc-inline-confirm > strong,.buyer-terms > li > strong';
+function displayUiLabel(el,raw,value){
+ if(el.closest('.cert'))return value;
+ if(el.matches(uiControls))return labelInitials(value);
+ if(el.closest('#challenge')||!el.matches(uiCaptions))return value;
+ // Personal names are data, not UI labels.
+ if(el.matches('h1')&&/^(Selamat datang|Bagus),/.test(raw.trim())){
+  return value.replace(/^(\s*)(Selamat datang|Bagus|Welcome|Well done)(,)/,(_,space,greeting,comma)=>space+labelInitials(greeting)+comma);
+ }
+ return labelInitials(value);
 }
 function translateNode(node){
  const el=node.parentElement;if(!el||el.closest('script,style,[data-mmc-i18n-skip]'))return;
@@ -1210,7 +1221,7 @@ function translateNode(node){
  let current=raw;
  if(date){try{current=new Intl.DateTimeFormat(en?'en-MY':'ms-MY',{dateStyle:'long',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'))}catch{}}
  else if(en)current=explicit??(el.closest('#challenge .feedback p')?feedback(raw):tr(raw));
- if(el.matches('button.btn,a.btn,label.field'))current=labelInitials(current);
+ current=displayUiLabel(el,raw,current);
  if(current!==node.data)node.data=current;
  textEntries.set(node,{raw,current});
 }
