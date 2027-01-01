@@ -300,6 +300,8 @@ footer{max-width:1272px;justify-content:space-between;border-top:1px solid #e6e8
 .profile-tile div{min-width:5rem;flex:1}
 .profile-tile p{margin:.12rem 0 0;font-size:.8rem}
 .profile-tile .btn{font-size:.83rem}
+.profile-tile > .profile-card-actions{flex:1 0 100%;min-width:0}
+.profile-list:has(.mmc-inline-confirm) .profile-card-actions,.profile-list:has(.mmc-inline-confirm) + .profile-card-actions{display:none}
 
 /* Filem kartun: pemandangan penuh dengan pencahayaan fizikal Blender. */
 .studio-world-card .world-image{padding:0;filter:none;object-fit:cover}
@@ -1824,15 +1826,17 @@ function render(){
  break;
  }
  case 'profiles':{
+ const profileActions='<div class="actions profile-card-actions">'+cmd('Tambah profil','addProfile','gold')+(state.intro?btn('Ke peta','map'):'')+'</div>';
  const cards=profiles.map((person,i)=>person?
   '<div class="eyeline profile-tile">'+profileAvatar(person.hero,'rimless-avatar')+'<div><b id="local-profile-name-'+i+'">'+esc(person.name)+'</b><p class="muted">'+Object.keys(person.done).length+' / 30 misi selesai</p></div>'+
   (i===activeProfile?'<span class="pill">Profil aktif</span>':'')+
   (i!==activeProfile?cmd('Guna profil ini','useProfile','soft','data-i="'+i+'" aria-describedby="local-profile-name-'+i+'"'):'')+
   cmd('Tukar nama','renameProfile','plain','data-i="'+i+'" aria-describedby="local-profile-name-'+i+'"')+
-  cmd('Padam profil','deleteProfile','danger','data-i="'+i+'" aria-describedby="local-profile-name-'+i+'"')+'</div>':'').join('');
+  cmd('Padam profil','deleteProfile','danger','data-i="'+i+'" aria-describedby="local-profile-name-'+i+'"')+
+  (i===activeProfile?profileActions:'')+'</div>':'').join('');
  html('<section class="panel narrow">'+top('','Profil pemain','Pilih profil untuk sambung bermain atau tambah pemain baharu.')+
   (cards?'<div class="profile-list">'+cards+'</div>':'<p>Belum ada profil pemain.</p>')+
-  '<div class="actions">'+cmd('Tambah profil','addProfile','gold')+(state.intro?btn('Ke peta','map'):'')+'</div>'+noteEl+noSave()+'</section>');
+  (profiles[activeProfile]?'':profileActions)+noteEl+noSave()+'</section>');
  break;
  }
  case 'renameProfile':
