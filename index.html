@@ -1008,13 +1008,6 @@ License: GPL-2+
   main .mmc-cert-preview .cert.cert-cartoon p b { color:#23172c; font-weight:850; }
   main .mmc-cert-preview .cert.cert-cartoon p.cert-closing { font-size:2.252cqw; line-height:1.17; margin:.52em 0; }
   main .mmc-cert-preview .cert-closing .cert-syabas { font-size:2.627cqw; }
-  main .mmc-cert-zoom { display:none; }
-}
-@media screen and (max-width:720px) {
-  main .mmc-cert-zoom { display:inline-flex; }
-  main .mmc-cert-zoom[aria-pressed="true"] { outline:2px solid var(--gold); outline-offset:-2px; }
-  main .mmc-cert-preview[data-zoom="true"] { overflow-x:auto; }
-  main .mmc-cert-preview[data-zoom="true"] .cert.cert-cartoon { min-width:660px; }
 }
 </style>
 </head>
@@ -1079,7 +1072,7 @@ const dictionary=new Map(Object.entries({
  '40 soalan selesai':'40 questions completed','Rekod edisi terdahulu':'Previous-edition record','Belum ada misi yang selesai.':'No missions completed yet.','Ke peta pengembaraan':'Open the adventure map','Lihat sijil':'View certificate','Pencapaian':'Achievement',
  'Sijil pencapaian':'Certificate of achievement','Sijil Pencapaian Misi Muslim Cilik':'Misi Muslim Cilik Certificate Of Achievement','Sijil ini dianugerahkan kepada':'This certificate is presented to','kerana menamatkan':'for completing','dan memperoleh':'and earning','Tarikh tamat:':'Completion date:','Syabas!':'Well done!','Terima kasih kerana mengembara bersama Misi Muslim Cilik.':'Thank you for adventuring with Misi Muslim Cilik.',
  'Penerbit':'Publisher','Penerbit:':'Publisher:','· Penerbit':'· Publisher','Tidak direkodkan':'Not recorded','Sijil pencapaian permainan; bukan sijil kelayakan agama rasmi.':'An in-game achievement certificate; not an official religious qualification.',
- 'Cetak sijil':'Print certificate','Zum sijil':'Zoom certificate','Simpan sebagai PDF':'Save as PDF','Untuk simpan salinan, tekan “Cetak sijil” dan pilih “Save to PDF” jika tersedia.':'To save a copy, tap “Print certificate” and choose “Save to PDF” if available.',
+ 'Cetak sijil':'Print certificate','Simpan sebagai PDF':'Save as PDF','Untuk simpan salinan, tekan “Cetak sijil” dan pilih “Save to PDF” jika tersedia.':'To save a copy, tap “Print certificate” and choose “Save to PDF” if available.',
  'Sijil digital terkunci':'Digital certificate locked','Selesaikan semua 30 misi. Sijil akan memaparkan nama panggilan, tarikh selesai dan jumlah bintang.':'Complete all 30 missions to see your nickname, completion date and star total on the certificate.',
  'Lihat rekod pencapaian':'View achievements','Hidupkan kesan bunyi':'Enable sound effects','Bunyi latar semasa menjawab':'Ambient sound during questions','Kelantangan:':'Volume:',
  'Dengar contoh':'Listen to samples','Ketik':'Tap','Jawapan tepat':'Correct answer','Cuba lagi':'Try again','Misi selesai':'Mission complete','Dunia terbuka':'World unlocked','Uji suara Melayu':'Test Malay voice',
@@ -1929,7 +1922,7 @@ function render(){
  case 'certificate':{
  const award=count()===30;
  html(
- (award?'<div class="mmc-cert-preview" id="mmc-cert-preview"><section class="cert cert-cartoon" aria-label="Sijil pencapaian"><div class="cert-copy"><h1 tabindex="-1">Sijil Pencapaian Misi Muslim Cilik</h1><p>Sijil ini dianugerahkan kepada</p><h2 class="name">'+esc(state.name)+'</h2><p>kerana menamatkan <b>30 misi</b> dan memperoleh <b>'+starSum()+' bintang</b>.</p><p class="cert-closing"><span class="cert-syabas">Syabas!</span> <span class="cert-thanks">Terima kasih kerana mengembara bersama Misi Muslim Cilik.</span></p><p>Tarikh tamat: <b data-mmc-date="'+esc(state.date)+'">'+esc(dateHuman(state.date))+'</b></p><p><b>MOHD AZLI NASIR</b> · Penerbit</p></div></section></div><div class="actions no-print">'+cmd('Cetak sijil','print','gold')+cmd('Zum sijil','certZoom','soft mmc-cert-zoom','aria-controls="mmc-cert-preview" aria-pressed="false"')+'</div><p class="muted no-print" style="margin-top:.65rem">Untuk simpan salinan, tekan “Cetak sijil” dan pilih “Save to PDF” jika tersedia.</p>':'<section class="panel narrow">'+top('Pencapaian','Sijil digital terkunci','Selesaikan semua 30 misi. Sijil akan memaparkan nama panggilan, tarikh selesai dan jumlah bintang.')+btn('Lihat rekod pencapaian','record','gold')+'</section>'));break;
+ (award?'<div class="mmc-cert-preview" id="mmc-cert-preview"><section class="cert cert-cartoon" aria-label="Sijil pencapaian"><div class="cert-copy"><h1 tabindex="-1">Sijil Pencapaian Misi Muslim Cilik</h1><p>Sijil ini dianugerahkan kepada</p><h2 class="name">'+esc(state.name)+'</h2><p>kerana menamatkan <b>30 misi</b> dan memperoleh <b>'+starSum()+' bintang</b>.</p><p class="cert-closing"><span class="cert-syabas">Syabas!</span> <span class="cert-thanks">Terima kasih kerana mengembara bersama Misi Muslim Cilik.</span></p><p>Tarikh tamat: <b data-mmc-date="'+esc(state.date)+'">'+esc(dateHuman(state.date))+'</b></p><p><b>MOHD AZLI NASIR</b> · Penerbit</p></div></section></div><div class="actions no-print">'+cmd('Cetak sijil','print','gold')+'</div><p class="muted no-print" style="margin-top:.65rem">Untuk simpan salinan, tekan “Cetak sijil” dan pilih “Save to PDF” jika tersedia.</p>':'<section class="panel narrow">'+top('Pencapaian','Sijil digital terkunci','Selesaikan semua 30 misi. Sijil akan memaparkan nama panggilan, tarikh selesai dan jumlah bintang.')+btn('Lihat rekod pencapaian','record','gold')+'</section>'));break;
  }
  case 'settings':
  html('<div class="narrow">'+top('','Tetapan')+window.MMC_DISPLAY.controls()+
@@ -2537,16 +2530,6 @@ document.addEventListener('click',e=>{
   profiles=[];activeProfile=0;state=fresh;
   quiet();navigationTap(false,true);setTimeout(()=>location.reload(),150);
   },{danger:true,replaceTrigger:true});
-  return;
- }
- case 'certZoom':{
-  const preview=screen==='certificate'&&main.querySelector('.mmc-cert-preview');
-  if(!preview)return;
-  const zoom=b.getAttribute('aria-pressed')!=='true';
-  b.setAttribute('aria-pressed',String(zoom));
-  preview.dataset.zoom=String(zoom);
-  preview.tabIndex=zoom?0:-1;
-  preview.scrollLeft=zoom?(preview.scrollWidth-preview.clientWidth)/2:0;
   return;
  }
  case 'print':case 'printpdf':if(count()===30){navigationTap(false,true);window.print()}return;
