@@ -1517,6 +1517,9 @@ function openMixer(){
   if(!mixer){
    const ctx=new AudioEngine(),master=ctx.createGain();master.gain.value=1;
    master.connect(ctx.destination);mixer={ctx,master};
+   ctx.addEventListener('statechange',()=>{
+    if(ambienceHandle?.mix?.ctx===ctx&&ctx.state!=='running')startAmbient();
+   });
   }
   
   return mixer;
@@ -1672,13 +1675,16 @@ document.addEventListener('click',e=>{
  const control=e.target.closest?.('button,summary,a.btn,a[data-world-jump],input[type=checkbox],input[type=radio]');
  if(e.isTrusted&&control&&!control.matches('.mmc-language,[data-act=audioToggle],:disabled,[aria-disabled=true]')&&acceptsAudio()){
   unlockAudio();warmAudio();
+  if(screen==='game')startAmbient();
  }
 },true);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
   clearAudioNotice();++unlockTick;quiet();
- }
+ }else startAmbient();
 });
+window.addEventListener('pageshow',()=>startAmbient());
+window.addEventListener('focus',()=>startAmbient());
 window.addEventListener('pagehide',()=>{clearAudioNotice();++unlockTick;quiet()});
 let controlCueSerial=0;
 async function sound(key,manual=false){
@@ -1705,9 +1711,22 @@ async function navigationTap(preferDirect=false,preferMixer=false){
  navigationHandle=h;return !!h;
 }
 async function startAmbient(){
- if(!acceptsAudio()||!state.ambience||ambienceHandle||ambienceLoading)return;
+ if(screen!=='game'||!acceptsAudio()||!state.ambience||ambienceLoading)return;
+ const existing=ambienceHandle;
+ if(existing?.audio&&!existing.audio.paused&&!existing.audio.ended)return;
+ if(existing?.mix?.ctx.state==='running')return;
  const t=++ambienceTicket;ambienceLoading=true;
  const valid=()=>t===ambienceTicket&&screen==='game'&&acceptsAudio()&&state.ambience;
+ const ctx=mixer?.ctx;
+ if(ctx&&(ctx.state==='suspended'||ctx.state==='interrupted')){
+  try{await bounded(audioResuming||ctx.resume(),450)}catch{}
+ }
+ if(!valid()){if(t===ambienceTicket)ambienceLoading=false;return}
+ if(existing?.mix?.ctx.state==='running'){
+  ambienceLoading=false;
+  return;
+ }
+ if(existing){stopAudio(existing);ambienceHandle=null}
  const h=await launch('ambience',true,valid);
  if(t===ambienceTicket)ambienceLoading=false;
  if(!valid()){stopAudio(h);return}
